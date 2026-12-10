@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.env
+backend/.secret_key
+backend/*.db
+backend/storage/
+node_modules/
+frontend/dist/
+.claude/

@@ -1,0 +1,22 @@
+# Render Blueprint: Render reads this file when you choose "New > Blueprint".
+services:
+  - type: web
+    name: ai-code-reviewer
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      # PostgreSQL connection string from Neon (https://neon.tech), entered in the Render dashboard
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      # Free AI key from Groq (https://console.groq.com/keys); leave empty for rule-based advice only
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: llama-3.3-70b-versatile

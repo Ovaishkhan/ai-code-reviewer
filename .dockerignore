@@ -1,0 +1,11 @@
+**/.venv
+**/__pycache__
+**/node_modules
+frontend/dist
+backend/.env
+backend/.secret_key
+backend/*.db
+backend/storage
+backend/tests
+.git
+.claude
